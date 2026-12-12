@@ -245,7 +245,17 @@ local SHAPES: { [string]: { Prim } } = {
 local function genericShape(group: string): { Prim }
 	local roles = KitColors[group] or {}
 	local main = if roles.Body then "Body" elseif roles.Shell then "Shell" else (next(roles) or "Body")
-	return { ball(main, 2.2, 2, 2.2, 0, 1, 0) }
+	local shape = { ball(main, 2.2, 2, 2.2, 0, 1, 0) }
+	-- bichinho: barriga e olhos na frente (-Z)
+	if string.sub(group, 1, 4) == "Pet_" then
+		if roles.Belly then
+			table.insert(shape, ball("Belly", 1.4, 1.2, 0.6, 0, 0.8, -0.85))
+		end
+		local eye = if roles.Dark then "Dark" else main
+		table.insert(shape, ball(eye, 0.35, 0.45, 0.3, -0.45, 1.35, -0.95))
+		table.insert(shape, ball(eye, 0.35, 0.45, 0.3, 0.45, 1.35, -0.95))
+	end
+	return shape
 end
 
 local function placeholder(group: string, paint: { [string]: Paint }?, collide: boolean): Model
