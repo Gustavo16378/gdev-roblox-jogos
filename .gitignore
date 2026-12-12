@@ -1,0 +1,21 @@
+# Arquivos gerados pelo Rojo/Studio
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+*.lock
+sourcemap.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Segredos
+.env
+__pycache__/
+
+# Saída do build, dos testes e dos scripts do Blender
+out/
+tools/assets/out/
+jogos/*/assets/out/
