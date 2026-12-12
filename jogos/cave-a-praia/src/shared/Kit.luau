@@ -2,8 +2,8 @@
 	Kit: monta os modelos 3D do kit (assets/, Blender) pelo nome.
 
 	1. Importado: o FBX (assets/out/CaveAPraia.fbx) entra no Studio em
-	   ReplicatedStorage.Assets["cave-a-praia"] com as peças Grupo_Papel (ex.: Pet_Crab_Body),
-	   soltas ou dentro de modelos. O Kit junta as peças do grupo, pinta cada papel com o
+	   ReplicatedStorage.Assets["cave-a-praia"] (ou direto em Assets) com as peças Grupo_Papel
+	   (ex.: Pet_Crab_Body), soltas ou dentro de modelos. O Kit junta as peças do grupo, pinta cada papel com o
 	   KitColors (+ as trocas de cor de quem chamou) e devolve um Model com o pivô no meio da base.
 	2. Sem importação (teste antes do Studio): um placeholder simples e limpo, de poucas peças,
 	   nas cores certas de cada papel. Mesmo tamanho aproximado, mesma origem.
@@ -51,7 +51,8 @@ local function source(): Instance?
 			return f
 		end
 	end
-	return nil
+	-- importado direto em Assets (sem a pasta do jogo): procura lá mesmo
+	return assets
 end
 
 -- índice grupo -> papel -> peça importada (refeito se a pasta mudar)
