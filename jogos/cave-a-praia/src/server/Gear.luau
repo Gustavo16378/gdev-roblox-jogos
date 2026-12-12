@@ -18,17 +18,21 @@ local Config = GameApi.config()
 
 local Gear = {}
 
--- altura de cada ferramenta na mão (studs) e onde a mão fecha (0 = base, 1 = topo do modelo)
+-- cada ferramenta na mão: altura (studs), onde a mão fecha (0 = base, 1 = topo do modelo) e o giro
+-- em X (graus, no espaço da mão; a mão fica pendurada do lado do corpo, frente = -Z):
+-- pás com a lâmina pra frente e pra baixo, picareta com a cabeça pra cima e pra frente,
+-- britadeira e furadeira em pé com a ponta no chão, luva vestindo a mão (dedos pra baixo)
+local function rx(deg: number): CFrame
+	return CFrame.Angles(math.rad(deg), 0, 0)
+end
 Gear.TOOLS = {
-	Tool_Glove = { height = 1.6, grip = 0.25 },
-	Tool_BeachShovel = { height = 3.4, grip = 0.88 },
-	Tool_Shovel = { height = 4.6, grip = 0.9 },
-	Tool_Pickaxe = { height = 4, grip = 0.15 },
-	Tool_Jackhammer = { height = 3.6, grip = 0.92 },
-	Tool_Drill = { height = 3.8, grip = 0.88 },
+	Tool_Glove = { height = 1.6, grip = 0.5, rot = rx(180) },
+	Tool_BeachShovel = { height = 3.4, grip = 0.88, rot = rx(45) },
+	Tool_Shovel = { height = 4.6, grip = 0.9, rot = rx(45) },
+	Tool_Pickaxe = { height = 4, grip = 0.15, rot = rx(-30) },
+	Tool_Jackhammer = { height = 3.6, grip = 0.92, rot = rx(12) },
+	Tool_Drill = { height = 3.8, grip = 0.88, rot = rx(12) },
 }
--- a ferramenta sai da mão apontando pra frente (-Z do personagem)
-Gear.TOOL_ROT = CFrame.Angles(math.rad(-90), 0, 0)
 Gear.EXCAVATOR_HEIGHT = 4.4
 Gear.EXCAVATOR_FORWARD = 2.2 -- empurra o modelo pra frente pra o assento ficar embaixo do jogador
 -- balde: altura por modelo e quanto as alças passam pra frente das costas
@@ -137,7 +141,7 @@ local function equipTool(character: Model, def, legendary: boolean)
 	if not hand then
 		return
 	end
-	local spec = Gear.TOOLS[def.model] or { height = 3, grip = 0.8 }
+	local spec = Gear.TOOLS[def.model] or { height = 3, grip = 0.8, rot = rx(45) }
 	local model, size = Kit.build(def.model, { paint = def.tint, height = spec.height, name = "CapTool" })
 	if not model or not size then
 		return
@@ -145,7 +149,7 @@ local function equipTool(character: Model, def, legendary: boolean)
 	prep(model)
 	-- ponto da pegada (no espaço do modelo, que tem o pivô no meio da base) vai pra mão
 	local grip = CFrame.new(0, spec.grip * size.Y, 0)
-	local handGrip = hand.CFrame * CFrame.new(0, -hand.Size.Y / 2, 0) * Gear.TOOL_ROT
+	local handGrip = hand.CFrame * CFrame.new(0, -hand.Size.Y / 2, 0) * spec.rot
 	model:PivotTo(handGrip * grip:Inverse())
 	local primary = rigid(model)
 	if not primary then
