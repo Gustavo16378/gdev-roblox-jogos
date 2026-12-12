@@ -494,6 +494,8 @@ function DigUi.start(app)
 				CollectionService:AddTag(marker, "GdevTarget")
 			end
 		end
+		-- <layout> com painel aberto o profundímetro some (igual à barra de nível)
+		meter.Visible = not Layout.focused()
 		-- profundidade: metros abaixo do chão (y = 0 em todos os mundos)
 		local depth = 0
 		if root and humanoid then
