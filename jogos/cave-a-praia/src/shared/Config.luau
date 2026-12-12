@@ -784,6 +784,7 @@ Config.Texts = {
 		["New Sand"] = "Areia Nova",
 		["Refill"] = "Encher",
 		["YOUR PLOT"] = "SEU TERRENO",
+		["FREE PLOT"] = "TERRENO LIVRE",
 		["BUCKET FULL! GO SELL"] = "BALDE CHEIO! VAI VENDER",
 		["Go to your plot to dig!"] = "Vá até o seu terreno pra cavar!",
 		["This is not your plot!"] = "Esse terreno não é seu!",
