@@ -476,7 +476,16 @@ local function buildPortal(world: number, folder: Instance, target: number, z: n
 		CanCollide = false,
 	})
 	tag(plane, "GdevPortal", { World = target })
-	tag(plane, "GdevTarget", { World = world, Target = "Portal" })
+	-- alvo das setas do tutorial numa peça à parte: no portal, World é o DESTINO
+	local anchor = part(folder, {
+		Name = "PortalTarget" .. target,
+		Position = pos + Vector3.new(0, 1, 0),
+		Size = Vector3.one,
+		Transparency = 1,
+		CanCollide = false,
+		CanQuery = false,
+	})
+	tag(anchor, "GdevTarget", { World = world, Target = "Portal" })
 	local swirl = Instance.new("ParticleEmitter")
 	swirl.Color = ColorSequence.new(color, Color3.new(1, 1, 1))
 	swirl.LightEmission = 1

@@ -775,6 +775,14 @@ T.eq(#CollectionService:GetTagged("GdevSell"), #cfg.Worlds, "um quiosque de vend
 T.eq(#CollectionService:GetTagged("GdevShop"), #cfg.Worlds, "uma loja por mundo")
 T.eq(#CollectionService:GetTagged("GdevEgg"), #cfg.Eggs, "um ovo por mundo")
 T.eq(#CollectionService:GetTagged("GdevPortal"), 2 * (#cfg.Worlds - 1), "portais de ida e volta")
+for _, portal in CollectionService:GetTagged("GdevPortal") do
+	local here = math.floor(portal.CFrame.p.X / Map.WORLD_GAP + 0.5) + 1
+	T.ok(portal:GetAttribute("World") ~= here, "portal leva pra outro mundo (" .. portal.Name .. ")")
+end
+for _, target in CollectionService:GetTagged("GdevTarget") do
+	local here = math.floor(target.CFrame.p.X / Map.WORLD_GAP + 0.5) + 1
+	T.eq(target:GetAttribute("World"), here, "alvo do tutorial no mundo certo (" .. target.Name .. ")")
+end
 T.eq(#CollectionService:GetTagged("GdevBoard"), #cfg.Worlds * #cfg.Leaderboards.boards, "placares em todo mundo")
 T.eq(#CollectionService:GetTagged("GdevLimited"), #cfg.Limited, "pedestal do limitado")
 T.ok(workspace.Terrain._fills ~= nil and workspace.Terrain._fills > 10, "chão de Terrain")
